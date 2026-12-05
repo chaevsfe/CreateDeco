@@ -54,7 +54,7 @@ public class Catwalks {
       
       
       .tag(BlockTags.MINEABLE_WITH_PICKAXE)
-      .tag(BlockTags.STAIRS)
+      .tag(CreateDecoTags.CATWALK_STAIRS)
       .tag(AllBlockTags.FAN_TRANSPARENT)
       
       .item(CatwalkStairBlockItem::new).build();

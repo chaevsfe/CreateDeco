@@ -1,0 +1,11 @@
+{
+  "replace": false,
+  "values": [
+    "createdeco:andesite_catwalk_stairs",
+    "createdeco:brass_catwalk_stairs",
+    "createdeco:iron_catwalk_stairs",
+    "createdeco:copper_catwalk_stairs",
+    "createdeco:industrial_iron_catwalk_stairs",
+    "createdeco:zinc_catwalk_stairs"
+  ]
+}
