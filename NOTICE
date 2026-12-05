@@ -18,6 +18,55 @@ Licence
   in-game text, including the two creative tab titles, is left as upstream
   wrote it.
 
+Assets from Create and Minecraft
+  Some of upstream's textures and models are the same as, or edited from,
+  assets of Create (https://github.com/Creators-of-Create/Create) or of
+  Minecraft, and upstream's CC0 dedication does not cover those parts; this
+  port redistributes them as part of upstream's assets. Create's assets are All
+  Rights Reserved by The Create Team / The Creators of Create (Create's
+  licence, shipped in Create Fly as licenses/Create-LICENSE). Minecraft's
+  assets remain the property of Mojang Studios. Paths below are under
+  assets/createdeco/.
+
+  From Create, under Create's terms (All Rights Reserved): the model
+  models/block/shipping_container.json, the same model as Create's item_vault,
+  and the five models in models/block/connected_glass_pane/, the same as
+  Create's connected_glass_pane models, which are Minecraft's glass pane
+  template models with cullfaces added to three of them; and the textures
+  textures/block/palettes/windows/andesite_window_end.png,
+  brass_window_end.png, industrial_iron_window_end.png and zinc_window_end.png,
+  the same images as Create's andesite_block, brass_block,
+  industrial_iron_block_top and zinc_block textures. Edited from Create's
+  textures, and the parts that come from Create stay under Create's terms: the
+  dyed placards in textures/block/palettes/placard/, recoloured from Create's
+  placard texture; the ladders and ladder hoops in
+  textures/block/palettes/ladders/, recoloured from Create's ladder_andesite,
+  ladder_andesite_hoop and ladder_brass_hoop textures; and
+  textures/block/palettes/windows/zinc_window.png, whose frame is the frame of
+  Create's copycat_base texture.
+
+  From Minecraft, the property of Mojang Studios: the textures
+  textures/block/palettes/bricks/red/red_bricks.png, the same image as
+  Minecraft's bricks texture, and
+  textures/block/palettes/windows/copper_window_end.png and
+  iron_window_end.png, the same images as Minecraft's copper_block and
+  iron_block textures. Edited from Minecraft's textures, and the parts that
+  come from Minecraft remain the property of Mojang Studios: the plain bricks
+  of the other seven colours (<colour>_bricks.png in
+  textures/block/palettes/bricks/<colour>/), recoloured from Minecraft's bricks
+  texture; the cracked bricks of all eight colours (cracked_<colour>_bricks.png
+  in the same folders), Minecraft's bricks texture with cracks drawn on,
+  recoloured for the other colours; the locked copper door's textures
+  textures/block/palettes/doors/locked_copper_door_top.png and
+  locked_copper_door_bottom.png and textures/item/locked_copper_door.png,
+  edited from Minecraft's copper door textures;
+  textures/block/palettes/support/copper_support.png, whose cross brace comes
+  from Minecraft's copper_door_top texture;
+  textures/block/palettes/sheet_metal/copper_sheet_metal_top.png, edited from
+  Minecraft's copper_block texture; and
+  textures/block/palettes/metal_bars/polished_iron_bars.png, recoloured from
+  Minecraft's iron_bars texture.
+
 Port
   Fabric / Create Fly port by chaevsfe
   https://github.com/chaevsfe/CreateDeco
@@ -28,4 +77,5 @@ Port
   rest of this repository.
 
 Create Fly by ZurrTum is a separate project with its own licence, and none of
-its assets or code are redistributed here.
+its assets or code are redistributed here, apart from the Create assets named
+above.
