@@ -63,7 +63,12 @@ Assets from Create and Minecraft
   textures/block/palettes/support/copper_support.png, whose cross brace comes
   from Minecraft's copper_door_top texture;
   textures/block/palettes/sheet_metal/copper_sheet_metal_top.png, edited from
-  Minecraft's copper_block texture; and
+  Minecraft's copper_block texture; the copper catwalk textures in
+  textures/block/palettes/catwalks/ (copper_catwalk.png,
+  copper_catwalk_stairs.png, copper_catwalk_template.png,
+  copper_catwalk_connected.png and some of the tiles cut from it in
+  copper_catwalk_connected/), whose outer edges come from Minecraft's
+  copper_block texture; and
   textures/block/palettes/metal_bars/polished_iron_bars.png, recoloured from
   Minecraft's iron_bars texture.
 
