@@ -41,9 +41,15 @@ Assets from Create and Minecraft
   dyed placards in textures/block/palettes/placard/, recoloured from Create's
   placard texture; the ladders and ladder hoops in
   textures/block/palettes/ladders/, recoloured from Create's ladder_andesite,
-  ladder_andesite_hoop and ladder_brass_hoop textures; and
+  ladder_andesite_hoop and ladder_brass_hoop textures;
   textures/block/palettes/windows/zinc_window.png, whose frame is the frame of
-  Create's copycat_base texture.
+  Create's copycat_base texture; textures/block/palettes/pipes/pipes.png, parts
+  of which come from the legacy copper version of Create's pipes texture
+  (shipped in Create Fly under legacy_copper/), and the pipe sheets recoloured
+  from it in the same folder (andesite_pipes.png, brass_pipes.png,
+  cast_iron_pipes.png, gold_pipes.png, iron_pipes.png, zinc_pipes.png and
+  placeholder_pipes.png); and glass_fluid_pipe.png in the same folder, whose
+  glass window comes from Create's glass_fluid_pipe texture.
 
   From Minecraft, the property of Mojang Studios: the textures
   textures/block/palettes/bricks/red/red_bricks.png, the same image as
