@@ -30,9 +30,11 @@ Assets from Create and Minecraft
 
   From Create, under Create's terms (All Rights Reserved): the model
   models/block/shipping_container.json, the same model as Create's item_vault,
-  and the five models in models/block/connected_glass_pane/, the same as
-  Create's connected_glass_pane models, which are Minecraft's glass pane
-  template models with cullfaces added to three of them; and the textures
+  the model models/item/pane.json, the same model as the item/pane model Create
+  shipped before Create 6.0, and the five models in
+  models/block/connected_glass_pane/, the same as Create's connected_glass_pane
+  models, which are Minecraft's glass pane template models with cullfaces added
+  to three of them; and the textures
   textures/block/palettes/windows/andesite_window_end.png,
   brass_window_end.png, industrial_iron_window_end.png and zinc_window_end.png,
   the same images as Create's andesite_block, brass_block,
@@ -43,13 +45,16 @@ Assets from Create and Minecraft
   textures/block/palettes/ladders/, recoloured from Create's ladder_andesite,
   ladder_andesite_hoop and ladder_brass_hoop textures;
   textures/block/palettes/windows/zinc_window.png, whose frame is the frame of
-  Create's copycat_base texture; textures/block/palettes/pipes/pipes.png, parts
-  of which come from the legacy copper version of Create's pipes texture
-  (shipped in Create Fly under legacy_copper/), and the pipe sheets recoloured
-  from it in the same folder (andesite_pipes.png, brass_pipes.png,
-  cast_iron_pipes.png, gold_pipes.png, iron_pipes.png, zinc_pipes.png and
-  placeholder_pipes.png); and glass_fluid_pipe.png in the same folder, whose
-  glass window comes from Create's glass_fluid_pipe texture.
+  Create's copycat_base texture; and the pipe textures in
+  textures/block/palettes/pipes/, edited from the versions of Create's pipes,
+  pipes_connected, glass_fluid_pipe and fluid_pipe textures that Create shipped
+  before Create 6.0: pipes.png and pipes_connected.png, which keep parts of
+  Create's pipes and pipes_connected textures, and the sheets recoloured from
+  them in the same folder (the andesite_, brass_, cast_iron_, gold_, iron_,
+  zinc_ and placeholder_ versions of each); glass_fluid_pipe.png, Create's
+  glass_fluid_pipe texture with a few pixels recoloured; and andesite_pipe.png,
+  brass_pipe.png, gold_pipe.png, iron_pipe.png, netherite_pipe.png and
+  zinc_pipe.png, edited from Create's fluid_pipe texture.
 
   From Minecraft, the property of Mojang Studios: the textures
   textures/block/palettes/bricks/red/red_bricks.png, the same image as
