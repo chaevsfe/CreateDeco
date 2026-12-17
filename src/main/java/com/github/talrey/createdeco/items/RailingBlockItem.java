@@ -13,6 +13,7 @@ import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
@@ -33,7 +34,7 @@ public class RailingBlockItem extends BlockItem {
 
   @Override
   public InteractionResult useOn (UseOnContext ctx) {
-    BlockPos pos    = ctx.getClickedPos();
+    BlockPos pos    = clickedBlockPos(ctx);
     Direction face  = ctx.getClickedFace();
     Level level     = ctx.getLevel();
     Player player   = ctx.getPlayer();
@@ -94,6 +95,14 @@ public class RailingBlockItem extends BlockItem {
 
     return super.useOn(ctx);
   }
+
+  private static BlockPos clickedBlockPos (UseOnContext ctx) {
+    if (ctx instanceof BlockPlaceContext placeCtx && !placeCtx.replacingClickedOnBlock()) {
+      return placeCtx.getClickedPos().relative(placeCtx.getClickedFace().getOpposite());
+    }
+    return ctx.getClickedPos();
+  }
+
   public static class RailingHelper implements IPlacementHelper {
     @Override
     public Predicate<ItemStack> getItemPredicate () {
