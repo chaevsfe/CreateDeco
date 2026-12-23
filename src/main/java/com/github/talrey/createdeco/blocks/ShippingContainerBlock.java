@@ -11,6 +11,7 @@ import net.minecraft.core.Direction;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.entity.BlockEntity;
@@ -32,6 +33,14 @@ public class ShippingContainerBlock extends ItemVaultBlock {
   @Override
   protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> pBuilder) {
     super.createBlockStateDefinition(pBuilder);
+  }
+
+  @Override
+  public BlockState getStateForPlacement (BlockPlaceContext ctx) {
+    BlockState state = super.getStateForPlacement(ctx);
+    if (ctx.getPlayer() != null && ctx.getPlayer().isShiftKeyDown()) return state;
+    Direction.Axis axis = getVaultBlockAxis(ctx.getLevel().getBlockState(ctx.getClickedPos().relative(ctx.getClickedFace().getOpposite())));
+    return axis == null ? state : state.setValue(HORIZONTAL_AXIS, axis);
   }
 
   public static DyeColor getColor (BlockState state) {
