@@ -131,6 +131,7 @@ public class ShippingContainerBlock extends ItemVaultBlock {
         level.setBlock(getBlockPos(), state.setValue(ItemVaultBlock.LARGE, radius > 2), 6);
       }
       super.notifyMultiUpdated();
+      if (!level.isClientSide()) ItemHelper.invalidateInventoryCache(worldPosition);
     }
 
     @Override
@@ -141,6 +142,7 @@ public class ShippingContainerBlock extends ItemVaultBlock {
         getLevel().setBlock(worldPosition, state, 22);
       }
       super.removeController(keepContents);
+      if (!level.isClientSide()) ItemHelper.invalidateInventoryCache(worldPosition);
     }
 
     @Override
@@ -177,7 +179,7 @@ public class ShippingContainerBlock extends ItemVaultBlock {
       if (invs == null) {
         itemCapability = null;
       } else {
-        ConnectedItemVaultHandler handler = new ConnectedItemVaultHandler(invs);
+        RowHandler handler = new RowHandler(invs);
         itemCapability = () -> handler;
       }
 
@@ -188,7 +190,28 @@ public class ShippingContainerBlock extends ItemVaultBlock {
       this.invId = new InventoryIdentifier.Bounds(bounds);
     }
 
+    private class RowHandler extends ConnectedItemVaultHandler {
+      private final ItemVaultHandler[] parts;
+
+      private RowHandler (ItemVaultHandler[] parts) {
+        super(parts);
+        this.parts = parts;
+      }
+
+      @Override
+      public boolean canPlaceItem (int slot, ItemStack stack) {
+        int capacity = getContainerSize() / parts.length;
+        int part = slot / capacity;
+        return part < parts.length && parts[part].canPlaceItem(slot % capacity, stack);
+      }
+    }
+
     private class PartHandler extends ItemVaultHandler {
+      @Override
+      public boolean canPlaceItem (int slot, ItemStack stack) {
+        return !current().isRemoved() && super.canPlaceItem(slot, stack);
+      }
+
       @Override
       public ItemStack getItem (int slot) {
         Entity part = current();
