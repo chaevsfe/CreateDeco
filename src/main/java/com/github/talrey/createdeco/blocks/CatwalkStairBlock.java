@@ -174,7 +174,7 @@ public class CatwalkStairBlock extends Block implements IWrenchable, ProperWater
 
       level.setBlock(pos, state.setValue(left ? CatwalkStairBlock.RAILING_LEFT : CatwalkStairBlock.RAILING_RIGHT, false), 3);
 
-      if (!player.getAbilities().instabuild) player.addItem(new ItemStack(
+      if (!player.getAbilities().instabuild) player.getInventory().placeItemBackInInventory(new ItemStack(
         BlockRegistry.CATWALK_RAILINGS.get(metal)
       ));
       IWrenchable.playRemoveSound(level, pos);
@@ -182,7 +182,7 @@ public class CatwalkStairBlock extends Block implements IWrenchable, ProperWater
     }
 
     level.removeBlock(pos, false);
-    if (!player.getAbilities().instabuild) player.addItem(new ItemStack(state.getBlock().asItem()));
+    if (!player.getAbilities().instabuild) player.getInventory().placeItemBackInInventory(new ItemStack(state.getBlock().asItem()));
     IWrenchable.playRemoveSound(level, pos);
     return InteractionResult.SUCCESS;
 
