@@ -3,6 +3,8 @@ package com.github.talrey.createdeco.blocks;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.ScheduledTickAccess;
 import com.github.talrey.createdeco.ItemRegistry;
+import com.zurrtum.create.api.schematic.requirement.SpecialBlockItemRequirement;
+import com.zurrtum.create.content.schematics.requirement.ItemRequirement;
 import com.zurrtum.create.foundation.block.ProperWaterloggedBlock;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -14,6 +16,7 @@ import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.pathfinder.PathComputationType;
 import net.minecraft.world.level.block.state.StateDefinition;
@@ -23,7 +26,7 @@ import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jetbrains.annotations.Nullable;
 
-public class CoinStackBlock extends Block implements ProperWaterloggedBlock {
+public class CoinStackBlock extends Block implements ProperWaterloggedBlock, SpecialBlockItemRequirement {
   public final String material;
   private static final VoxelShape[] SHAPE = {
     Block.box(
@@ -107,6 +110,12 @@ public class CoinStackBlock extends Block implements ProperWaterloggedBlock {
     return ItemRegistry.COINSTACKS.containsKey(material)
       ? ItemRegistry.COINSTACKS.get(material).asStack()
       : new ItemStack(Items.AIR);
+  }
+
+  @Override
+  public ItemRequirement getRequiredItems (BlockState state, @Nullable BlockEntity blockEntity) {
+    return new ItemRequirement(ItemRequirement.ItemUseType.CONSUME,
+      new ItemStack(ItemRegistry.COINSTACKS.get(material).get(), state.getValue(BlockStateProperties.LAYERS)));
   }
 
   @Override
