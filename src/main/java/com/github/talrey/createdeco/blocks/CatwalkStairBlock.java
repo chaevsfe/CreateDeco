@@ -2,7 +2,9 @@ package com.github.talrey.createdeco.blocks;
 
 import net.minecraft.world.entity.LivingEntity;
 import com.github.talrey.createdeco.BlockRegistry;
+import com.zurrtum.create.api.schematic.requirement.SpecialBlockItemRequirement;
 import com.zurrtum.create.content.equipment.wrench.IWrenchable;
+import com.zurrtum.create.content.schematics.requirement.ItemRequirement;
 import com.zurrtum.create.foundation.block.ProperWaterloggedBlock;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -17,6 +19,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Mirror;
 import net.minecraft.world.level.block.Rotation;
+import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.pathfinder.PathComputationType;
 import net.minecraft.world.level.block.state.StateDefinition;
@@ -32,7 +35,9 @@ import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jetbrains.annotations.Nullable;
 
-public class CatwalkStairBlock extends Block implements IWrenchable, ProperWaterloggedBlock {
+import java.util.List;
+
+public class CatwalkStairBlock extends Block implements IWrenchable, ProperWaterloggedBlock, SpecialBlockItemRequirement {
   public static final BooleanProperty RAILING_LEFT = BooleanProperty.create("railing_left");
   public static final BooleanProperty RAILING_RIGHT = BooleanProperty.create("railing_right");
 
@@ -186,6 +191,15 @@ public class CatwalkStairBlock extends Block implements IWrenchable, ProperWater
     IWrenchable.playRemoveSound(level, pos);
     return InteractionResult.SUCCESS;
 
+  }
+
+  @Override
+  public ItemRequirement getRequiredItems (BlockState state, @Nullable BlockEntity blockEntity) {
+    int railings = (state.getValue(RAILING_LEFT) ? 1 : 0) + (state.getValue(RAILING_RIGHT) ? 1 : 0);
+    ItemStack stairs = new ItemStack(asItem());
+    if (railings == 0) return new ItemRequirement(ItemRequirement.ItemUseType.CONSUME, stairs);
+    return new ItemRequirement(ItemRequirement.ItemUseType.CONSUME,
+      List.of(stairs, new ItemStack(BlockRegistry.CATWALK_RAILINGS.get(metal), railings)));
   }
 
   @Override
