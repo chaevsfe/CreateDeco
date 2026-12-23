@@ -6,6 +6,7 @@ import com.zurrtum.create.content.equipment.wrench.IWrenchable;
 import com.zurrtum.create.foundation.block.ProperWaterloggedBlock;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.util.Prediction;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.BlockItem;
@@ -95,7 +96,7 @@ public class CatwalkRailingBlock extends Block implements IWrenchable, ProperWat
         state = state.setValue(fromDirection(dir), false);
         level.setBlock(pos, state, 3);
         IWrenchable.playRemoveSound(level, pos);
-        if (player != null && !player.getAbilities().instabuild) player.addItem(new ItemStack(state.getBlock().asItem()));
+        if (player != null && !player.getAbilities().instabuild) player.getInventory().placeItemBackInInventory(new ItemStack(state.getBlock().asItem()), Prediction.SERVER_ONLY);
         return InteractionResult.SUCCESS;
       }
       else return InteractionResult.PASS;
@@ -117,7 +118,7 @@ public class CatwalkRailingBlock extends Block implements IWrenchable, ProperWat
 
     level.setBlock(pos, state, 3);
     IWrenchable.playRemoveSound(level, pos);
-    if (player != null && !player.getAbilities().instabuild) player.addItem(new ItemStack(state.getBlock().asItem()));
+    if (player != null && !player.getAbilities().instabuild) player.getInventory().placeItemBackInInventory(new ItemStack(state.getBlock().asItem()), Prediction.SERVER_ONLY);
     return InteractionResult.SUCCESS;
   }
 

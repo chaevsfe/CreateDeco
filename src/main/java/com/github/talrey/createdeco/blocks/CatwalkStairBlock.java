@@ -6,6 +6,7 @@ import com.zurrtum.create.content.equipment.wrench.IWrenchable;
 import com.zurrtum.create.foundation.block.ProperWaterloggedBlock;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.util.Prediction;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.BlockItem;
@@ -174,15 +175,15 @@ public class CatwalkStairBlock extends Block implements IWrenchable, ProperWater
 
       level.setBlock(pos, state.setValue(left ? CatwalkStairBlock.RAILING_LEFT : CatwalkStairBlock.RAILING_RIGHT, false), 3);
 
-      if (!player.getAbilities().instabuild) player.addItem(new ItemStack(
+      if (!player.getAbilities().instabuild) player.getInventory().placeItemBackInInventory(new ItemStack(
         BlockRegistry.CATWALK_RAILINGS.get(metal)
-      ));
+      ), Prediction.SERVER_ONLY);
       IWrenchable.playRemoveSound(level, pos);
       return InteractionResult.SUCCESS;
     }
 
     level.removeBlock(pos, false);
-    if (!player.getAbilities().instabuild) player.addItem(new ItemStack(state.getBlock().asItem()));
+    if (!player.getAbilities().instabuild) player.getInventory().placeItemBackInInventory(new ItemStack(state.getBlock().asItem()), Prediction.SERVER_ONLY);
     IWrenchable.playRemoveSound(level, pos);
     return InteractionResult.SUCCESS;
 
