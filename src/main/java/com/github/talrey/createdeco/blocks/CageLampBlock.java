@@ -110,7 +110,7 @@ public class CageLampBlock extends DirectionalBlock implements ProperWaterlogged
   @Override
   protected BlockState updateShape (BlockState state, LevelReader level, ScheduledTickAccess tickAccess, BlockPos pos, Direction direction, BlockPos neighborPos, BlockState neighborState, RandomSource random) {
     updateWater(level, tickAccess, state, pos);
-    return !this.canSurvive(state, level, pos) ? Blocks.AIR.defaultBlockState() :
+    return direction == state.getValue(FACING).getOpposite() && !this.canSurvive(state, level, pos) ? Blocks.AIR.defaultBlockState() :
       super.updateShape(state, level, tickAccess, pos, direction, neighborPos, neighborState, random);
   }
 
