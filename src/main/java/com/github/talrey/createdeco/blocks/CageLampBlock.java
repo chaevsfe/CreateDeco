@@ -81,10 +81,8 @@ public class CageLampBlock extends DirectionalBlock implements ProperWaterlogged
   @Nullable
   @Override
   public BlockState getStateForPlacement (BlockPlaceContext ctx) {
-    return withWater(defaultBlockState()
-      .setValue(BlockStateProperties.FACING, ctx.getClickedFace())
-      .setValue(BlockStateProperties.LIT, ctx.getLevel().hasSignal(ctx.getClickedPos(), ctx.getClickedFace())),
-    ctx);
+    BlockState state = withWater(defaultBlockState().setValue(BlockStateProperties.FACING, ctx.getClickedFace()), ctx);
+    return state.setValue(BlockStateProperties.LIT, shouldBeLit(state, ctx.getLevel(), ctx.getClickedPos()));
   }
 
   @Override
