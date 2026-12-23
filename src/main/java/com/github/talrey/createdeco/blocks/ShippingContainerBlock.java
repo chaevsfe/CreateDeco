@@ -192,12 +192,14 @@ public class ShippingContainerBlock extends ItemVaultBlock {
       @Override
       public ItemStack getItem (int slot) {
         Entity part = current();
+        if (part.isRemoved()) return ItemStack.EMPTY;
         return part == Entity.this ? super.getItem(slot) : part.inventory.getItem(slot);
       }
 
       @Override
       public void setItem (int slot, ItemStack stack) {
         Entity part = current();
+        if (part.isRemoved()) return;
         if (part == Entity.this) super.setItem(slot, stack);
         else part.inventory.setItem(slot, stack);
       }
