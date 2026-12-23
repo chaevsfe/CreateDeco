@@ -176,7 +176,8 @@ public class CatwalkStairBlock extends Block implements IWrenchable, ProperWater
       if (dir == Direction.EAST) left = zPos > 0;
       if (dir == Direction.WEST) left = zPos < 0;
 
-      if (level.isClientSide() || !state.getValue(left ? CatwalkStairBlock.RAILING_LEFT : CatwalkStairBlock.RAILING_RIGHT)) return InteractionResult.PASS;
+      if (!state.getValue(left ? CatwalkStairBlock.RAILING_LEFT : CatwalkStairBlock.RAILING_RIGHT)) return InteractionResult.PASS;
+      if (level.isClientSide()) return InteractionResult.SUCCESS;
 
       level.setBlock(pos, state.setValue(left ? CatwalkStairBlock.RAILING_LEFT : CatwalkStairBlock.RAILING_RIGHT, false), 3);
 

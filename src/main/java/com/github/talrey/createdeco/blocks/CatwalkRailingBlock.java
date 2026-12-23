@@ -81,7 +81,7 @@ public class CatwalkRailingBlock extends Block implements IWrenchable, ProperWat
     var x = subbox.x;
     var z = subbox.z;
 
-    if (level.isClientSide() || face == Direction.DOWN) return InteractionResult.PASS;
+    if (face == Direction.DOWN) return InteractionResult.PASS;
     //Fixes block state not properly removing
     if(getSideCount(state) == 1) return IWrenchable.super.onSneakWrenched(state, context);
 
@@ -96,6 +96,7 @@ public class CatwalkRailingBlock extends Block implements IWrenchable, ProperWat
 
       //obscure edge case where a corner of the top face cannot be wrenched
       if (state.getValue(fromDirection(dir))) {
+        if (level.isClientSide()) return InteractionResult.SUCCESS;
         state = state.setValue(fromDirection(dir), false);
         level.setBlock(pos, state, 3);
         IWrenchable.playRemoveSound(level, pos);
@@ -104,6 +105,8 @@ public class CatwalkRailingBlock extends Block implements IWrenchable, ProperWat
       }
       else return InteractionResult.PASS;
     }
+
+    if (level.isClientSide()) return InteractionResult.SUCCESS;
 
     //check for wrenching the inside faces
     if (x == 0.375 || x == -0.375 || z == 0.375 || z == -0.375) state = state.setValue(fromDirection(face.getOpposite()), false);
