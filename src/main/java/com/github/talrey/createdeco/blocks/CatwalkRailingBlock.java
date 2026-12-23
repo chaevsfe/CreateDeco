@@ -2,7 +2,9 @@ package com.github.talrey.createdeco.blocks;
 
 import net.minecraft.world.level.redstone.Orientation;
 import net.minecraft.world.entity.LivingEntity;
+import com.zurrtum.create.api.schematic.requirement.SpecialBlockItemRequirement;
 import com.zurrtum.create.content.equipment.wrench.IWrenchable;
+import com.zurrtum.create.content.schematics.requirement.ItemRequirement;
 import com.zurrtum.create.foundation.block.ProperWaterloggedBlock;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -19,6 +21,7 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.Mirror;
 import net.minecraft.world.level.block.Rotation;
+import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
@@ -32,7 +35,7 @@ import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jetbrains.annotations.Nullable;
-public class CatwalkRailingBlock extends Block implements IWrenchable, ProperWaterloggedBlock {
+public class CatwalkRailingBlock extends Block implements IWrenchable, ProperWaterloggedBlock, SpecialBlockItemRequirement {
   private static final VoxelShape VOXEL_NORTH = Block.box(
           0d, 0d, 0d,
           16d, 14d, 2d
@@ -218,6 +221,11 @@ public class CatwalkRailingBlock extends Block implements IWrenchable, ProperWat
     if(state.getValue(WEST_FENCE)) c++;
     if(state.getValue(EAST_FENCE)) c++;
     return c;
+  }
+
+  @Override
+  public ItemRequirement getRequiredItems (BlockState state, @Nullable BlockEntity blockEntity) {
+    return new ItemRequirement(ItemRequirement.ItemUseType.CONSUME, new ItemStack(asItem(), Math.max(1, getSideCount(state))));
   }
 
   public boolean isEmpty(BlockState state) {
