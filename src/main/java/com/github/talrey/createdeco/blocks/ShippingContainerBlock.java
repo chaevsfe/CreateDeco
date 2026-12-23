@@ -5,10 +5,12 @@ import com.zurrtum.create.api.connectivity.ConnectivityHandler;
 import com.zurrtum.create.api.packager.InventoryIdentifier;
 import com.zurrtum.create.content.logistics.vault.ItemVaultBlock;
 import com.zurrtum.create.content.logistics.vault.ItemVaultBlockEntity;
+import com.zurrtum.create.foundation.item.ItemHelper;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.item.DyeColor;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.entity.BlockEntity;
@@ -74,8 +76,17 @@ public class ShippingContainerBlock extends ItemVaultBlock {
   }
 
   public static class Entity extends ItemVaultBlockEntity {
+    private Entity current = this;
+
     public Entity (BlockPos pos, BlockState state) {
       super(pos, state);
+      inventory = new PartHandler();
+    }
+
+    private Entity current () {
+      if (current.isRemoved() && ConnectivityHandler.partAt(getType(), level, worldPosition) instanceof Entity entity)
+        current = entity;
+      return current;
     }
 
     @Override
@@ -131,7 +142,7 @@ public class ShippingContainerBlock extends ItemVaultBlock {
           return;
         if (controllerBE.itemCapability == null || controllerBE.itemCapability.get() == null)
           controllerBE.initCapability();
-        itemCapability = () -> controllerBE.itemCapability == null ? null : controllerBE.itemCapability.get();
+        itemCapability = () -> controllerBE.isRemoved() || controllerBE.itemCapability == null ? null : controllerBE.itemCapability.get();
         invId = controllerBE.invId;
         return;
       }
@@ -149,6 +160,7 @@ public class ShippingContainerBlock extends ItemVaultBlock {
               break;
             }
             invs[yOffset * radius * radius + xOffset * radius + zOffset] = vaultAt.inventory;
+            if (!level.isClientSide()) ItemHelper.invalidateInventoryCache(vaultPos);
           }
         }
       }
@@ -165,6 +177,21 @@ public class ShippingContainerBlock extends ItemVaultBlock {
               : worldPosition.offset(length, radius, radius);
       BoundingBox bounds = BoundingBox.fromCorners(this.worldPosition, farCorner);
       this.invId = new InventoryIdentifier.Bounds(bounds);
+    }
+
+    private class PartHandler extends ItemVaultHandler {
+      @Override
+      public ItemStack getItem (int slot) {
+        Entity part = current();
+        return part == Entity.this ? super.getItem(slot) : part.inventory.getItem(slot);
+      }
+
+      @Override
+      public void setItem (int slot, ItemStack stack) {
+        Entity part = current();
+        if (part == Entity.this) super.setItem(slot, stack);
+        else part.inventory.setItem(slot, stack);
+      }
     }
   }
 }
