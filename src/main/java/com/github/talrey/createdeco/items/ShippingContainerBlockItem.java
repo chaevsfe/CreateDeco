@@ -89,7 +89,7 @@ public class ShippingContainerBlockItem extends ItemVaultItem {
           ? start.offset(0, xOffset, zOffset)
           : start.offset(xOffset, zOffset, 0);
         BlockState other = level.getBlockState(offset);
-        if (myBlock.isSameType(other)) continue;
+        if (ShippingContainerBlock.isVault(other)) continue;
         BlockPlaceContext context = BlockPlaceContext.at(ctx, offset, face);
         IS_PLACING_NBT = LoaderUtil.checkPlacingNbt(context);
         super.place(context);
