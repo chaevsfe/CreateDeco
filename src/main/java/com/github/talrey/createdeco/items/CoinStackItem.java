@@ -43,7 +43,7 @@ public class CoinStackItem extends Item {
     else {
       BlockPos offset = ctx.getClickedPos().offset(ctx.getClickedFace().getUnitVec3i());
       target = ctx.getLevel().getBlockState(offset);
-      if (target.canBeReplaced(bictx)) {
+      if (ctx.getLevel().isInValidBounds(offset) && target.canBeReplaced(bictx)) {
         if (!CoinStackBlock.canSurvive(ctx.getLevel(), offset)) return false;
         if (!ctx.getLevel().isClientSide()) ctx.getLevel().setBlockAndUpdate(
           offset, BlockRegistry.COIN_BLOCKS.get(this.material).getDefaultState()
