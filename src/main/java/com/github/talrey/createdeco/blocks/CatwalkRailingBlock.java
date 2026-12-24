@@ -108,11 +108,14 @@ public class CatwalkRailingBlock extends Block implements IWrenchable, ProperWat
 
     if (level.isClientSide()) return InteractionResult.SUCCESS;
 
+    BlockState previous = state;
+    double depth = face.getAxis() == Direction.Axis.X ? x : z;
+
     //check for wrenching the inside faces
-    if (x == 0.375 || x == -0.375 || z == 0.375 || z == -0.375) state = state.setValue(fromDirection(face.getOpposite()), false);
+    if (Math.abs(depth) < 0.4375) state = state.setValue(fromDirection(face.getOpposite()), false);
 
     //check for wrenching the outside faces
-    if (x == 0.5 || x == -0.5 || z == 0.5 || z == -0.5) {
+    else {
       if (!state.getValue(fromDirection(face))) {
         if (x >= 0.375) state = state.setValue(EAST_FENCE, false);
         if (x <= -0.375) state = state.setValue(WEST_FENCE, false);
@@ -121,6 +124,8 @@ public class CatwalkRailingBlock extends Block implements IWrenchable, ProperWat
       }
       else state = state.setValue(fromDirection(face), false);
     }
+
+    if (state == previous) return InteractionResult.SUCCESS;
 
     level.setBlock(pos, state, 3);
     IWrenchable.playRemoveSound(level, pos);
