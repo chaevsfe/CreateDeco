@@ -52,6 +52,7 @@ public class CatwalkRailingBlock extends Block implements IWrenchable, ProperWat
           0d, 0d, 0d,
           2d, 14d, 16d
   );
+  private static final VoxelShape[] SHAPES = makeShapes();
 
   public static final BooleanProperty NORTH_FENCE = BlockStateProperties.NORTH;
   public static final BooleanProperty SOUTH_FENCE = BlockStateProperties.SOUTH;
@@ -180,13 +181,23 @@ public class CatwalkRailingBlock extends Block implements IWrenchable, ProperWat
 
   @Override
   public VoxelShape getInteractionShape (BlockState state, BlockGetter world, BlockPos pos) {
-    VoxelShape shape = Shapes.empty();
-    if (state.getValue(NORTH_FENCE)) shape = Shapes.join(shape, VOXEL_NORTH, BooleanOp.OR);
-    if (state.getValue(SOUTH_FENCE)) shape = Shapes.join(shape, VOXEL_SOUTH, BooleanOp.OR);
-    if (state.getValue(EAST_FENCE))  shape = Shapes.join(shape, VOXEL_EAST,  BooleanOp.OR);
-    if (state.getValue(WEST_FENCE))  shape = Shapes.join(shape, VOXEL_WEST,  BooleanOp.OR);
+    return SHAPES[(state.getValue(NORTH_FENCE) ? 1 : 0)
+            | (state.getValue(SOUTH_FENCE) ? 2 : 0)
+            | (state.getValue(EAST_FENCE)  ? 4 : 0)
+            | (state.getValue(WEST_FENCE)  ? 8 : 0)];
+  }
 
-    return shape;
+  private static VoxelShape[] makeShapes () {
+    VoxelShape[] shapes = new VoxelShape[16];
+    for (int sides = 0; sides < shapes.length; sides++) {
+      VoxelShape shape = Shapes.empty();
+      if ((sides & 1) != 0) shape = Shapes.join(shape, VOXEL_NORTH, BooleanOp.OR);
+      if ((sides & 2) != 0) shape = Shapes.join(shape, VOXEL_SOUTH, BooleanOp.OR);
+      if ((sides & 4) != 0) shape = Shapes.join(shape, VOXEL_EAST,  BooleanOp.OR);
+      if ((sides & 8) != 0) shape = Shapes.join(shape, VOXEL_WEST,  BooleanOp.OR);
+      shapes[sides] = shape;
+    }
+    return shapes;
   }
 
   @Override

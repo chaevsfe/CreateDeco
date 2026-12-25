@@ -64,6 +64,9 @@ public class SupportBlock extends DirectionalBlock implements ProperWaterloggedB
   private static final VoxelShape X = Shapes.join(EAST,  WEST,  BooleanOp.OR);
   private static final VoxelShape Y = Shapes.join(UP,    DOWN,  BooleanOp.OR);
   private static final VoxelShape Z = Shapes.join(NORTH, SOUTH, BooleanOp.OR);
+  private static final VoxelShape XY = Shapes.join(X, Y, BooleanOp.OR);
+  private static final VoxelShape XZ = Shapes.join(X, Z, BooleanOp.OR);
+  private static final VoxelShape YZ = Shapes.join(Y, Z, BooleanOp.OR);
 
   private static final int placementHelperId = PlacementHelpers.register(new SupportBlock.PlacementHelper());
 
@@ -129,9 +132,9 @@ public class SupportBlock extends DirectionalBlock implements ProperWaterloggedB
   @Override
   public VoxelShape getShape (BlockState state, BlockGetter reader, BlockPos pos, CollisionContext ctx) {
     return switch (state.getValue(FACING).getAxis()) {
-      case X  -> Shapes.join(Y,Z, BooleanOp.OR);
-      case Z  -> Shapes.join(X,Y, BooleanOp.OR);
-      default -> Shapes.join(X,Z, BooleanOp.OR);
+      case X  -> YZ;
+      case Z  -> XY;
+      default -> XZ;
     };
   }
 
