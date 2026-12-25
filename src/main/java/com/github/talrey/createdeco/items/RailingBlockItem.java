@@ -73,7 +73,7 @@ public class RailingBlockItem extends BlockItem {
 
     PlacementOffset offset = null;
     if (helper.matchesState(state)) {
-      offset = helper.getOffset(player, level, state, pos, ray);
+      offset = helper.getOffset(player, level, state, pos, ray, stack);
       //return offset.placeInWorld(world, this, player, ctx.getHand(), ray);
     }
 
@@ -138,6 +138,15 @@ public class RailingBlockItem extends BlockItem {
 
       BlockState finalState = state;
       return PlacementOffset.success(pos, newState -> finalState).withGhostState(finalState);
+    }
+
+    @Override
+    public PlacementOffset getOffset (
+      Player player, Level world, BlockState state, BlockPos pos, BlockHitResult ray, ItemStack heldItem
+    ) {
+      PlacementOffset offset = getOffset(player, world, state, pos, ray);
+      if (offset.isSuccessful() && !heldItem.is(offset.getGhostState().getBlock().asItem())) return PlacementOffset.fail();
+      return offset;
     }
   }
 }
